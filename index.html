@@ -9,22 +9,22 @@
     <style>
         :root { --bg: #0f172a; --card: #1e293b; --accent: #3b82f6; --text: #f8fafc; --muted: #94a3b8; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        header { background: var(--card); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-        header h1 { font-size: 18px; font-weight: 700; color: var(--accent); }
-        .status-bar { background: #1e293b88; padding: 10px 15px; font-size: 13px; display: flex; justify-content: space-between; border-bottom: 1px solid #334155; }
-        .tabs { display: flex; background: var(--card); border-top: 1px solid #334155; }
-        .tab { flex: 1; padding: 12px; text-align: center; font-size: 14px; color: var(--muted); cursor: pointer; border: none; background: none; }
-        .tab.active { color: var(--accent); font-weight: bold; border-top: 2px solid var(--accent); }
-        .page { flex: 1; overflow-y: auto; padding: 15px; display: none; flex-direction: column; gap: 12px; }
+        body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+        header { background: var(--card); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+        header h1 { font-size: 17px; font-weight: 700; color: var(--accent); }
+        .tabs { display: flex; background: var(--card); border-bottom: 1px solid #334155; }
+        .tab { flex: 1; padding: 11px 4px; text-align: center; font-size: 13px; color: var(--muted); cursor: pointer; border: none; background: none; }
+        .tab.active { color: var(--accent); font-weight: bold; border-bottom: 3px solid var(--accent); }
+        .status-bar { background: #1e293b88; padding: 8px 15px; font-size: 12px; display: flex; justify-content: space-between; border-bottom: 1px solid #334155; }
+        .page { flex: 1; overflow-y: auto; padding: 12px; display: none; flex-direction: column; gap: 10px; }
         .page.active { display: flex; }
-        .chat-box { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-bottom: 10px; }
-        .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; word-wrap: break-word; }
+        .chat-box { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-bottom: 8px; }
+        .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; word-wrap: break-word; }
         .msg.user { align-self: flex-end; background: var(--accent); color: white; border-bottom-right-radius: 4px; }
         .msg.ai { align-self: flex-start; background: var(--card); border: 1px solid #334155; border-bottom-left-radius: 4px; }
         .input-area { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid #334155; }
-        input, textarea { flex: 1; background: var(--card); border: 1px solid #334155; color: white; padding: 12px; border-radius: 10px; font-size: 14px; outline: none; }
-        button.btn { background: var(--accent); color: white; border: none; padding: 12px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        input { flex: 1; background: var(--card); border: 1px solid #334155; color: white; padding: 11px; border-radius: 10px; font-size: 14px; outline: none; }
+        button.btn { background: var(--accent); color: white; border: none; padding: 11px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; }
         .card { background: var(--card); padding: 14px; border-radius: 12px; border: 1px solid #334155; }
         .card h3 { font-size: 15px; margin-bottom: 6px; color: var(--accent); }
         .agenda-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #0f172a; border-radius: 8px; margin-top: 8px; font-size: 13px; }
@@ -39,6 +39,12 @@
     <span id="loc-badge" style="font-size:12px; color:#94a3b8;">📍 Konum aranıyor...</span>
 </header>
 
+<div class="tabs">
+    <button class="tab active" onclick="switchTab('chat', this)">💬 Sohbet</button>
+    <button class="tab" onclick="switchTab('agenda', this)">📅 Ajanda & Yol</button>
+    <button class="tab" onclick="switchTab('settings', this)">⚙️ Ayarlar</button>
+</div>
+
 <div class="status-bar">
     <span id="weather-info">🌤️ Hava durumu bekleniyor...</span>
     <span id="traffic-info">🚗 Trafik hazır</span>
@@ -46,18 +52,18 @@
 
 <div id="page-chat" class="page active">
     <div class="chat-box" id="chat-box">
-        <div class="msg ai">Merhaba! Ben kişisel asistanın. Bana günlük planlarını söyleyebilir (örneğin: "Yarın 10:00 Kadıköy toplantı"), hava durumunu veya trafik yoğunluğunu sorabilirsin.</div>
+        <div class="msg ai">Merhaba! Önce yukarıdaki ⚙️ Ayarlar sekmesinden şifrelerini kaydet, sonra bana her şeyi sorabilirsin.</div>
     </div>
     <div class="input-area">
-        <input type="text" id="user-input" placeholder="Bir şey yazın veya plan ekleyin..." onkeypress="if(event.key==='Enter') sendMessage()">
+        <input type="text" id="user-input" placeholder="Bir şey yazın..." onkeypress="if(event.key==='Enter') sendMessage()">
         <button class="btn" onclick="sendMessage()">Gönder</button>
     </div>
 </div>
 
 <div id="page-agenda" class="page">
     <div class="card">
-        <h3>🚗 Anlık Yol ve Trafik Durumu Hesapla</h3>
-        <input type="text" id="dest-input" placeholder="Nereye gideceksiniz? (Örn: Kadıköy, Beşiktaş)" style="width:100%; margin-bottom:8px;">
+        <h3>🚗 Anlık Yol ve Trafik Durumu</h3>
+        <input type="text" id="dest-input" placeholder="Nereye gideceksiniz? (Örn: Kadıköy)" style="width:100%; margin-bottom:8px;">
         <button class="btn" style="width:100%;" onclick="checkTraffic()">Trafik ve Süreyi Sor</button>
         <div id="traffic-result" style="margin-top:10px; font-size:13px; color:#e2e8f0;"></div>
     </div>
@@ -87,12 +93,6 @@
     </div>
 </div>
 
-<div class="tabs">
-    <button class="tab active" onclick="switchTab('chat', this)">💬 Sohbet</button>
-    <button class="tab" onclick="switchTab('agenda', this)">📅 Ajanda & Yol</button>
-    <button class="tab" onclick="switchTab('settings', this)">⚙️ Ayarlar</button>
-</div>
-
 <script>
     let currentLat = 41.0082, currentLon = 28.9784, currentCity = "İstanbul";
     let currentWeatherText = "Bilinmiyor";
@@ -117,6 +117,7 @@
         localStorage.setItem('gemini_key', document.getElementById('gemini-key').value.trim());
         localStorage.setItem('weather_key', document.getElementById('weather-key').value.trim());
         alert('Ayarlar kaydedildi!');
+        getLocation();
         getWeather();
     }
 
@@ -137,7 +138,7 @@
     async function getWeather() {
         const wKey = localStorage.getItem('weather_key');
         if (!wKey) {
-            document.getElementById('weather-info').innerText = "⚠️ Ayarlardan Hava Durumu şifresi girin";
+            document.getElementById('weather-info').innerText = "⚠️ Ayarlardan Hava şifresi girin";
             return;
         }
         try {
@@ -149,7 +150,7 @@
                 document.getElementById('loc-badge').innerText = `📍 ${data.name}`;
                 document.getElementById('weather-info').innerText = `🌤️ ${currentWeatherText}`;
             } else {
-                document.getElementById('weather-info').innerText = "⏳ Hava anahtarı henüz aktifleşmedi";
+                document.getElementById('weather-info').innerText = "⏳ Hava anahtarı bekleniyor";
             }
         } catch (e) {
             document.getElementById('weather-info').innerText = "❌ Hava durumu alınamadı";
@@ -181,7 +182,7 @@
 
     async function askGemini(promptText) {
         const gKey = localStorage.getItem('gemini_key');
-        if (!gKey) return "Lütfen önce sağ alttaki ⚙️ Ayarlar sekmesinden Google Gemini API anahtarınızı yapıştırıp kaydedin.";
+        if (!gKey) return "Lütfen önce yukarıdaki ⚙️ Ayarlar sekmesinden Google Gemini API anahtarınızı yapıştırıp kaydedin.";
         
         const now = new Date().toLocaleString('tr-TR');
-  
+    
