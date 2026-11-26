@@ -52,7 +52,7 @@
 
 <div id="page-chat" class="page active">
     <div class="chat-box" id="chat-box">
-        <div class="msg ai">Merhaba! Önce yukarıdaki ⚙️ Ayarlar sekmesinden şifrelerini kaydet, sonra bana her şeyi sorabilirsin.</div>
+        <div class="msg ai">Merhaba! Önce yukarıdaki ⚙️ Ayarlar sekmesine dokunup şifrelerini kaydet, sonra bana her şeyi sorabilirsin.</div>
     </div>
     <div class="input-area">
         <input type="text" id="user-input" placeholder="Bir şey yazın..." onkeypress="if(event.key==='Enter') sendMessage()">
@@ -84,10 +84,10 @@
         <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Şifreleriniz sadece telefonunuzun hafızasında saklanır.</p>
         
         <label>Google Gemini API Anahtarı:</label>
-        <input type="password" id="gemini-key" placeholder="AIzaSy... ile başlayan şifreniz">
+        <input type="text" id="gemini-key" placeholder="AIzaSy... ile başlayan şifreniz">
         
         <label>OpenWeatherMap Hava Durumu Anahtarı:</label>
-        <input type="password" id="weather-key" placeholder="b38864... ile başlayan şifreniz">
+        <input type="text" id="weather-key" value="b388646dc6f2c7a0c2f65ff6601561d5">
         
         <button class="btn" style="width:100%; margin-top:15px;" onclick="saveSettings()">Ayarları Kaydet ve Yenile</button>
     </div>
@@ -100,7 +100,9 @@
 
     window.onload = () => {
         document.getElementById('gemini-key').value = localStorage.getItem('gemini_key') || '';
-        document.getElementById('weather-key').value = localStorage.getItem('weather_key') || '';
+        const savedWeather = localStorage.getItem('weather_key');
+        if (savedWeather) { document.getElementById('weather-key').value = savedWeather; }
+        else { localStorage.setItem('weather_key', 'b388646dc6f2c7a0c2f65ff6601561d5'); }
         renderAgenda();
         getLocation();
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('service-worker.js'); }
@@ -116,7 +118,7 @@
     function saveSettings() {
         localStorage.setItem('gemini_key', document.getElementById('gemini-key').value.trim());
         localStorage.setItem('weather_key', document.getElementById('weather-key').value.trim());
-        alert('Ayarlar kaydedildi!');
+        alert('Ayarlar başarıyla kaydedildi!');
         getLocation();
         getWeather();
     }
@@ -136,15 +138,11 @@
     }
 
     async function getWeather() {
-        const wKey = localStorage.getItem('weather_key');
-        if (!wKey) {
-            document.getElementById('weather-info').innerText = "⚠️ Ayarlardan Hava şifresi girin";
-            return;
-        }
+        const wKey = localStorage.getItem('weather_key') || 'b388646dc6f2c7a0c2f65ff6601561d5';
         try {
             const res = await fetch(`https://openweathermap.org{currentLat}&lon=${currentLon}&appid=${wKey}&units=metric&lang=tr`);
             const data = await res.json();
-            if (data.main) {
+            if (data.main && data.weather && data.weather[0]) {
                 currentCity = data.name;
                 currentWeatherText = `${data.name}: ${Math.round(data.main.temp)}°C, ${data.weather[0].description}`;
                 document.getElementById('loc-badge').innerText = `📍 ${data.name}`;
@@ -182,7 +180,7 @@
 
     async function askGemini(promptText) {
         const gKey = localStorage.getItem('gemini_key');
-        if (!gKey) return "Lütfen önce yukarıdaki ⚙️ Ayarlar sekmesinden Google Gemini API anahtarınızı yapıştırıp kaydedin.";
+        if (!gKey) return "Lütfen önce yukarıdaki ⚙️ Ayarlar sekmesine dokunup Google Gemini API anahtarınızı yapıştırıp kaydedin.";
         
         const now = new Date().toLocaleString('tr-TR');
     
